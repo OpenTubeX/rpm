@@ -120,15 +120,6 @@ for directory in opensuse opensuse/nightly; do
   cp "$repository_directory/opentubex-repo-key.asc" "$repository_directory/$directory/repodata/repomd.xml.key"
 done
 
-cp \
-  static/CNAME \
-  static/code-blocks.js \
-  static/favicon.ico \
-  static/favicon.svg \
-  static/index.html \
-  static/og.png \
-  static/opentubex-nightly.repo \
-  static/opentubex.repo \
-  static/style.css \
-  "$repository_directory/"
+# The landing page, its assets, and the .repo files.
+cp -R static/. "$repository_directory/"
 touch "$repository_directory/.nojekyll"
