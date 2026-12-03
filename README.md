@@ -1,85 +1,67 @@
 # OpenTubeX RPM repository
 
-This repository publishes signed OpenTubeX packages for Fedora, compatible
-Enterprise Linux distributions, and openSUSE at
-[rpm.opentubex.org](https://rpm.opentubex.org) and through
-[Fedora COPR](https://copr.fedorainfracloud.org/coprs/d3sox/opentubex/).
-The hosted repository supports `x86_64` and `aarch64` systems.
+Signed OpenTubeX packages for Fedora, Enterprise Linux, and openSUSE on
+`x86_64` and `aarch64`, served from
+[rpm.opentubex.org](https://rpm.opentubex.org). Releases are also built in the
+[d3sox/opentubex](https://copr.fedorainfracloud.org/coprs/d3sox/opentubex/)
+Fedora COPR.
 
-Development snapshots are available through a separate nightly repository at
-`/nightly/`. Stable metadata never includes nightly packages. All distributions
-share the same packages.
+## Install
 
-## Install OpenTubeX
+[rpm.opentubex.org](https://rpm.opentubex.org) has the setup commands for DNF,
+Zypper, and COPR, including how to switch to nightly builds.
 
-With Fedora COPR:
+## Channels
 
-```sh
-sudo dnf copr enable d3sox/opentubex
-sudo dnf install opentubex
-```
+| Repository file          | Path        | Contents                                                 |
+| ------------------------ | ----------- | -------------------------------------------------------- |
+| `opentubex.repo`         | `/`         | The latest release                                       |
+| `opentubex-nightly.repo` | `/nightly/` | The latest nightly, or the latest release if it is newer |
 
-Or with the OpenTubeX-hosted repository:
+COPR only builds releases. Every distribution uses the same packages, whose
+dependencies resolve on Fedora, Enterprise Linux, and openSUSE. The
+`/opensuse/` and `/opensuse/nightly/` paths serve the same packages for older
+openSUSE installations, so keep them.
 
-```sh
-sudo curl --fail --location \
-  --output /etc/yum.repos.d/opentubex.repo \
-  https://rpm.opentubex.org/opentubex.repo
-sudo dnf install opentubex
-```
+## Publishing
 
-On openSUSE Leap 16.0 or Tumbleweed, use the OpenTubeX-hosted repository:
+When a release or nightly in
+[OpenTubeX/OpenTubeX](https://github.com/OpenTubeX/OpenTubeX) has uploaded its
+packages, it sends this repository an `opentubex-release` or `opentubex-nightly`
+dispatch with the tag. The **Publish RPM repository** workflow then:
 
-```sh
-sudo zypper addrepo https://rpm.opentubex.org/opentubex.repo
-sudo zypper install opentubex
-```
+1. finds the latest release and the latest nightly;
+2. repackages their `x86_64` and `aarch64` RPMs with distribution-neutral
+   dependencies, or reuses the published packages if the release, packaging,
+   and signing key have not changed;
+3. signs the packages and the repository metadata;
+4. deploys them with the landing page to GitHub Pages;
+5. for releases, calls the COPR webhook. COPR runs
+   `scripts/copr-webhook-source.sh` to build a source package from the release
+   RPMs, then builds and signs packages for its Fedora and EPEL chroots.
 
-For nightly builds, use `opentubex-nightly.repo` instead of `opentubex.repo`.
+You can also run the workflow manually. Without a `releaseTag` it publishes the
+latest release and nightly and triggers a COPR build. Give a nightly tag to skip
+COPR.
 
-## How publishing works
+## Landing page
 
-After an OpenTubeX stable or nightly release finishes uploading its packages,
-the application repository sends a repository dispatch containing the exact
-release tag. The publish workflow then:
-
-1. resolves the latest stable release and the latest nightly; the nightly
-   repository follows whichever of the two was published last;
-2. repackages their `x86_64` and `aarch64` RPM assets with dependencies that
-   resolve on Fedora, Enterprise Linux, and openSUSE;
-3. signs the packages and the stable and nightly RPM-MD repositories;
-4. sends stable release tags to the COPR custom-package webhook;
-5. deploys the static repositories to GitHub Pages.
-
-A channel whose release, packaging files, and signing key are unchanged reuses
-its published packages instead of rebuilding them. The `/opensuse/` and
-`/opensuse/nightly/` paths keep working for older openSUSE installations and
-serve the same packages.
-
-COPR then downloads the release RPMs, generates its source package, and builds
-and signs packages for the configured Fedora and EPEL chroots.
-
-The workflow can also be run manually. It publishes the latest stable release
-and nightly, or the release given as `releaseTag`.
+The landing page is in `static/`. `style.css`, `site.js`, `mark.svg`, and
+`fonts/` are the same in every OpenTubeX package repository, so copy changes to
+them to the others.
 
 ## Maintainer setup
 
-1. Create a dedicated, passphrase-protected GPG key for this repository.
-2. Add its ASCII-armored private key as the `RPM_GPG_PRIVATE_KEY` repository
-   secret and its passphrase as `RPM_GPG_PASSPHRASE`.
-3. Configure the `opentubex` COPR custom package to run
-   `scripts/copr-webhook-source.sh`, then add its package-specific custom
-   webhook URL as the `COPR_WEBHOOK_URL` repository secret.
-4. In **Settings → Pages**, select **GitHub Actions** as the source and configure
-   `rpm.opentubex.org` as the custom domain.
-5. Add a DNS `CNAME` record from `rpm.opentubex.org` to
-   `opentubex.github.io`.
-6. Run the **Publish RPM repository** workflow once.
-
-The OpenTubeX application repository uses its existing `PUSH_TOKEN` secret to
-send the cross-repository dispatch. That token needs write access to this
-repository.
-
-To rotate the signing key, publish the new public key out-of-band before
-replacing the secrets. Existing installations trust only the key they already
-downloaded.
+- The `RPM_GPG_PRIVATE_KEY` and `RPM_GPG_PASSPHRASE` secrets hold the
+  repository signing key (`info@opentubex.org`), which expires on 2028-07-20.
+  Installations import the key from `opentubex-repo-key.asc` once, so announce a
+  new key before signing with it.
+- The `COPR_WEBHOOK_URL` secret holds the custom webhook URL of the `opentubex`
+  package in COPR, which uses `scripts/copr-webhook-source.sh` as its custom
+  source script.
+- GitHub Pages uses GitHub Actions as its source, with `rpm.opentubex.org` as
+  the custom domain. Its DNS `CNAME` record points to `opentubex.github.io`.
+- The `PUSH_TOKEN` secret in OpenTubeX/OpenTubeX needs write access to this
+  repository to send the dispatches.
+- The weekly **Token expiry** workflow opens an issue in OpenTubeX/OpenTubeX
+  when the signing key expires within 30 days or stops working.
