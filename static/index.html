@@ -3,85 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTubeX RPM repository</title>
   <meta name="description" content="Install OpenTubeX on Fedora, Enterprise Linux, and openSUSE from its official RPM repository.">
+  <link rel="canonical" href="https://rpm.opentubex.org/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTubeX">
+  <meta property="og:url" content="https://rpm.opentubex.org/">
   <meta property="og:title" content="OpenTubeX RPM repository">
-  <meta property="og:description" content="Fedora, Enterprise Linux, and openSUSE packages">
+  <meta property="og:description" content="Signed Fedora, Enterprise Linux, and openSUSE packages and nightly builds">
   <meta property="og:image" content="https://rpm.opentubex.org/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenTubeX RPM repository">
-  <meta name="twitter:description" content="Fedora, Enterprise Linux, and openSUSE packages">
+  <meta name="twitter:description" content="Signed Fedora, Enterprise Linux, and openSUSE packages and nightly builds">
   <meta name="twitter:image" content="https://rpm.opentubex.org/og.png">
-  <title>OpenTubeX RPM Repository</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
-  <script src="/code-blocks.js" defer></script>
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1 id="opentubex-rpm-repository">OpenTubeX RPM repository</h1>
-    <p>
-      Fedora, Enterprise Linux, and openSUSE packages for
-      <a href="https://opentubex.org/">OpenTubeX</a>.
-    </p>
+  <div class="page-bg" aria-hidden="true"></div>
 
-    <h2 id="install">Install</h2>
-    <p>Enable the Fedora COPR repository, then install OpenTubeX:</p>
-    <div class="card">
-      <pre><code class="language-shell">sudo dnf copr enable d3sox/opentubex
-sudo dnf install opentubex</code></pre>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="https://opentubex.org/">
+        <img src="/mark.svg" alt="" width="30" height="30">
+        <span>OpenTubeX</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="https://opentubex.org/downloads/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg><span class="nav__label">Downloads</span></a>
+        <a href="https://opentubex.org/docs/"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg><span class="nav__label">Docs</span></a>
+        <a href="https://opentubex.org/changelog/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></g></svg><span class="nav__label">Changelog</span></a>
+        <a class="nav__icon-link" href="https://github.com/OpenTubeX/rpm" aria-label="Source on GitHub" title="Source on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      </nav>
     </div>
+  </header>
 
-    <p>Alternatively, use the OpenTubeX-hosted repository:</p>
-    <div class="card">
-      <pre><code class="language-shell">sudo curl --fail --location \
+  <div class="page-hero">
+    <div class="page-hero__signal" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(980 160)">
+          <path class="wave wave--b" d="M-460 20 Q-300 -50 -140 20 T180 20 T460 20"/>
+          <path class="wave wave--a" d="M-500 50 Q-320 -20 -140 50 T220 50 T500 50"/>
+          <path class="wave wave--b" d="M-380 -30 Q-250 -90 -120 -30 T140 -30 T380 -30"/>
+          <path class="wave wave--a" d="M-300 -70 Q-190 -120 -80 -70 T140 -70 T300 -70"/>
+          <g fill="#f34132">
+            <circle cx="-140" cy="20" r="3" opacity="0.65"/>
+            <circle cx="0" cy="-30" r="2.5" opacity="0.45"/>
+            <circle cx="140" cy="20" r="3" opacity="0.65"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="page-hero__mesh" aria-hidden="true"></div>
+    <div class="page-hero__content">
+      <p class="eyebrow">Fedora, Enterprise Linux, and openSUSE</p>
+      <h1><span class="page-hero__icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671c0 .197.001.395-.03.619a1 1 0 0 1-1.137.893a1 1 0 0 1-.842-1.175a3 3 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672c-.934 0-1.775.784-1.777 1.672c.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093c0 0 .015 1.01-.016 1.776c-.209 2.25-2.124 4.046-4.424 4.046c-2.438 0-4.448-1.993-4.448-4.437c.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.44 2.44 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407c.23-1.848 1.883-3.256 3.754-3.256"/></svg></span>OpenTubeX RPM repository</h1>
+      <p class="page-hero__lede">Signed RPM packages for OpenTubeX. Add a repository once, and DNF or Zypper updates OpenTubeX with the rest of your system.</p>
+      <ul class="facts">
+          <li><span>x86_64 and aarch64</span></li>
+          <li><span>Stable and nightly repositories</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main class="content">
+      <section aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <p>On Fedora, enable the COPR repository, then install OpenTubeX:</p>
+        <div class="card">
+          <div class="card__title">Fedora COPR</div>
+          <pre><code class="language-shell">sudo dnf copr enable d3sox/opentubex
+sudo dnf install opentubex</code></pre>
+        </div>
+        <p>On Fedora or Enterprise Linux, you can use the OpenTubeX-hosted repository instead:</p>
+        <div class="card">
+          <div class="card__title">Fedora and Enterprise Linux</div>
+          <pre><code class="language-shell">sudo curl --fail --location \
   --output /etc/yum.repos.d/opentubex.repo \
   https://rpm.opentubex.org/opentubex.repo
 sudo dnf install opentubex</code></pre>
-    </div>
-
-    <p>On openSUSE Leap 16.0 or Tumbleweed, use the OpenTubeX-hosted repository:</p>
-    <div class="card">
-      <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex.repo
+        </div>
+        <p>On openSUSE Leap 16.0 or Tumbleweed, use the OpenTubeX-hosted repository:</p>
+        <div class="card">
+          <div class="card__title">openSUSE</div>
+          <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex.repo
 sudo zypper install opentubex</code></pre>
-    </div>
+        </div>
+      </section>
 
-    <h2 id="nightly-builds">Nightly builds</h2>
-    <p>Opt into development snapshots with the nightly repository:</p>
-    <div class="card">
-      <pre><code class="language-shell">sudo curl --fail --location \
+      <section aria-labelledby="nightly-builds">
+        <h2 id="nightly-builds">Nightly builds</h2>
+        <p>
+          To follow development snapshots, add the nightly repository. COPR only
+          has stable releases.
+        </p>
+        <div class="card">
+          <div class="card__title">Fedora and Enterprise Linux</div>
+          <pre><code class="language-shell">sudo curl --fail --location \
   --output /etc/yum.repos.d/opentubex-nightly.repo \
   https://rpm.opentubex.org/opentubex-nightly.repo
 sudo dnf install opentubex</code></pre>
-    </div>
-
-    <p>On openSUSE:</p>
-    <div class="card">
-      <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex-nightly.repo
+        </div>
+        <div class="card">
+          <div class="card__title">openSUSE</div>
+          <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex-nightly.repo
 sudo zypper install opentubex</code></pre>
-    </div>
+        </div>
+      </section>
 
-    <h2 id="update">Update</h2>
-    <div class="card">
-      <pre><code class="language-shell">sudo dnf upgrade opentubex</code></pre>
-    </div>
-    <div class="card">
-      <pre><code class="language-shell">sudo zypper update opentubex</code></pre>
-    </div>
+      <section aria-labelledby="update">
+        <h2 id="update">Update</h2>
+        <p>System updates include OpenTubeX. To update only OpenTubeX:</p>
+        <div class="card">
+          <div class="card__title">Fedora and Enterprise Linux</div>
+          <pre><code class="language-shell">sudo dnf upgrade opentubex</code></pre>
+        </div>
+        <div class="card">
+          <div class="card__title">openSUSE</div>
+          <pre><code class="language-shell">sudo zypper update opentubex</code></pre>
+        </div>
+      </section>
 
-    <h2 id="manual-downloads">Manual downloads</h2>
-    <p>
-      You can also download <code>.rpm</code> files directly from
-      <a href="https://github.com/OpenTubeX/OpenTubeX/releases">GitHub Releases</a>.
-      Manual installs are not tied to this repository, so they do not receive
-      automatic updates through DNF or Zypper.
-    </p>
+      <section aria-labelledby="manual-downloads">
+        <h2 id="manual-downloads">Manual downloads</h2>
+        <p>
+          You can also download <code>.rpm</code> files directly from
+          <a href="https://github.com/OpenTubeX/OpenTubeX/releases">GitHub Releases</a>.
+          Manual installs are not tied to this repository, so they do not receive
+          automatic updates through DNF or Zypper.
+        </p>
+      </section>
+    </main>
 
-    <p>
-      <a href="https://github.com/OpenTubeX/rpm">Repository source and maintainer documentation</a>
-    </p>
-  </main>
+    <aside class="sidebar">
+      <nav aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#nightly-builds">Nightly builds</a></li>
+            <li><a href="#update">Update</a></li>
+            <li><a href="#manual-downloads">Manual downloads</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="more-heading">
+        <h2 id="more-heading">More</h2>
+        <ul>
+          <li><a href="https://opentubex.org/downloads/"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>Other downloads</a></li>
+          <li><a href="https://opentubex.org/docs/installing/#linux"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>Installation guide</a></li>
+          <li><a href="https://github.com/OpenTubeX/rpm"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Repository source</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__about">
+        <a class="site-footer__brand" href="https://opentubex.org/">
+          <img src="/mark.svg" alt="" width="28" height="28">
+          OpenTubeX
+        </a>
+        <p>Privacy-first YouTube client</p>
+      </div>
+      <div class="site-footer__links">
+        <nav aria-labelledby="footer-repository">
+          <h2 id="footer-repository">This repository</h2>
+          <ul>
+            <li><a href="https://github.com/OpenTubeX/rpm">Source and maintainer documentation</a></li>
+            <li><a href="https://github.com/OpenTubeX/OpenTubeX/releases">GitHub Releases</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-opentubex">
+          <h2 id="footer-opentubex">OpenTubeX</h2>
+          <ul>
+            <li><a href="https://opentubex.org/">Website</a></li>
+            <li><a href="https://opentubex.org/docs/installing/#linux">Installation guide</a></li>
+            <li><a href="https://opentubex.org/donate/">Donate</a></li>
+            <li><a href="https://opentubex.org/privacy/">Privacy policy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
