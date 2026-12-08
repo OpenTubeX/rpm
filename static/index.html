@@ -99,6 +99,7 @@ sudo dnf install opentubex</code></pre>
           <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex.repo
 sudo zypper install opentubex</code></pre>
         </div>
+        <p>Or open <a href="/opentubex.ymp">opentubex.ymp</a> for a YaST 1-Click Install, which adds the repository and installs OpenTubeX.</p>
       </section>
 
       <section aria-labelledby="nightly-builds">
@@ -119,6 +120,7 @@ sudo dnf install opentubex</code></pre>
           <pre><code class="language-shell">sudo zypper addrepo https://rpm.opentubex.org/opentubex-nightly.repo
 sudo zypper install opentubex</code></pre>
         </div>
+        <p>Or open <a href="/opentubex-nightly.ymp">opentubex-nightly.ymp</a> for a YaST 1-Click Install.</p>
       </section>
 
       <section aria-labelledby="update">
@@ -139,8 +141,8 @@ sudo zypper install opentubex</code></pre>
         <p>
           You can also download <code>.rpm</code> files directly from
           <a href="https://github.com/OpenTubeX/OpenTubeX/releases">GitHub Releases</a>.
-          Manual installs are not tied to this repository, so they do not receive
-          automatic updates through DNF or Zypper.
+          When you install one, it adds this repository so that DNF or Zypper keeps
+          OpenTubeX updated, unless a repository with OpenTubeX is already set up.
         </p>
       </section>
     </main>

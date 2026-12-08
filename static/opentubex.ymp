@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metapackage xmlns:os="http://opensuse.org/Standards/One_Click_Install" xmlns="http://opensuse.org/Standards/One_Click_Install">
+  <group>
+    <name>OpenTubeX</name>
+    <summary>Privacy-focused YouTube desktop client</summary>
+    <description>Installs OpenTubeX from its signed RPM repository, which keeps it updated.</description>
+    <repositories>
+      <repository recommended="true">
+        <name>opentubex</name>
+        <summary>OpenTubeX</summary>
+        <description>Signed OpenTubeX packages</description>
+        <url>https://rpm.opentubex.org/</url>
+      </repository>
+    </repositories>
+    <software>
+      <item>
+        <name>opentubex</name>
+        <summary>Privacy-focused YouTube desktop client</summary>
+        <description>OpenTubeX</description>
+      </item>
+    </software>
+  </group>
+</metapackage>
